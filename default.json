@@ -1,0 +1,32 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "monorepo:aws-sdk-go-v2"],
+  "postUpdateOptions": ["gomodTidy"],
+  "packageRules": [
+    {
+      "description": "Skip patch releases of dependencies",
+      "matchUpdateTypes": ["patch"],
+      "enabled": false
+    },
+    {
+      "description": "Go toolchain, including patch releases",
+      "matchDepNames": ["go", "golang"],
+      "groupName": "go",
+      "enabled": true
+    },
+    {
+      "description": "golangci-lint in mise.toml",
+      "matchDepNames": ["golangci-lint"],
+      "groupName": "golangci-lint"
+    },
+    {
+      "description": "golangci-lint in golangci-lint-action's version input",
+      "matchPackageNames": ["golangci/golangci-lint"],
+      "groupName": "golangci-lint"
+    },
+    {
+      "matchPackageNames": ["github.com/aws/**"],
+      "groupName": "aws dependencies"
+    }
+  ]
+}
